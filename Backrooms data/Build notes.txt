@@ -1,0 +1,116 @@
+MIRROR'S EDGE: BACKROOMS   /   LOCAL BUILD NOTES
+
+For normal play, open Mirror's Edge - Backrooms.exe one folder above this file.
+No compiler, editor, downloads or separate Python installation are needed.
+Keep the whole folder together. The launcher is a local, unsigned Windows build.
+
+Building an extra map without starting Steam
+
+Open PowerShell in the folder containing Mirror's Edge - Backrooms.exe. These examples
+use the bundled interpreter and write new files in that folder. Choose unused
+file names. The generator refuses to overwrite an existing file.
+
+  & '.\Backrooms data\Runtime\python.exe' -B '.\Backrooms data\generate.py' map 830491 '.\Example.me1'
+  & '.\Backrooms data\Runtime\python.exe' -B '.\Backrooms data\generate.py' plan 830491 '.\Example.html'
+
+The launcher manages BR_Vacancy_p.me1. Use the seed field in the launcher
+to play a particular layout. The extra files above are optional.
+
+How the floor is built
+
+The source files below are in the GitHub repository.
+
+  layout.py         Partitions each wing, connects rooms, adds loops and
+                    selects shortcuts and through routes from the seed.
+  spaceplan.py      Clears wide aisles, opens up the upper floor and finds
+                    swing approaches with an onward route on both sides.
+  east.py           Selects both exit corridors and connects them to each wing.
+  suite.py          Frames rooms, openings and local light sources.
+  upstairs.py       Builds the 15 upper layouts.
+  downstairs.py     Builds the 15 lower layouts.
+  sideways.py       Finds pairs of side doors and connects them through a room.
+  departures.py     Builds split-level junctions, the court and both end halls.
+  holiday.py        Fits Low season into a through route.
+  wallpaper.py      Generates the mural, sky, window and courtyard finishes.
+  crossings.py      Cuts four gaps along the route through the three wings.
+                    Tracks the last bank so a miss gives a local retry.
+  relay.py          Fits a pair of bars or a wallrun into a higher hall.
+                    A stair and window passage lead back over the gap.
+  rooms.py          Chooses and places ten room layouts.
+  street.py         Builds an indoor row of garages, porches and fencing.
+  section.py        Opens five to seven office floors around a single void.
+  swing.py          Creates native TdSwingVolume actors and references
+                    the game's metal poles, brackets and collars.
+  wings.py          Builds walls, openings, fittings, light and sound.
+  variations.py     Places shafts, repeated details and shortcuts.
+  fixtures.py       References native props and scripts door impacts.
+  annex.py          Adds the waiting room and the service passage.
+  landmarks.py      Builds the connecting spaces and final room.
+  threshold.py      Builds variable lobbies, room sequences and atriums.
+                    Controls the change on a return visit.
+  ascent.py         Selects among 26 starting areas and handles local retries.
+  arrivals.py       Builds the twenty additional approaches to Reception.
+  branches.py       Adds shortcuts, blind passages, jumps, chasms and Still air.
+  lateral.py        Connects rooms on different floors with sloped passages.
+  bore.py           Cuts round openings with a level strip for walking.
+  misplaced.py      Positions outdoor game props partway through the walls.
+  machinery.py      Animates the stock subway impellers with movement tracks.
+  coplanar.py       Removes overlapping faces before the light bake.
+  polytrim.py       Trims angled faces while retaining the collision surfaces.
+  relief.py         Fits seven different moves into each wing.
+  hallways.py       Finds straight runs and cuts through the office floor.
+                    Reconnects branches and places sunken props.
+  loft.py           Builds two ramps per wing and connects their landings
+                    above the lower offices. Cuts openings in both floors.
+  links.py          Finds two approaches to each upper detour and builds
+                    the connecting halls, windows and intermediate ledges.
+  terrain.py        Makes sloping carpet, mezzanines, wall runs, vaults,
+                    balance routes, low clearances and platform sequences.
+  checks.py         Tests the actual solids with 43 cm of horizontal
+                    clearance and 192 cm of headroom. Vaults and slides
+                    do not count toward a clear office doorway. This pass
+                    checks horizontal circulation before terrain is added.
+  interior.py       Defines fittings, fixtures and sound references.
+  scene.py          Turns surfaces and triggers into native level objects.
+  Bake.cpp          Computes lightmaps locally for normal and outage states.
+  surface.py        Writes mesh, material and lightmap data.
+  me1.py            Writes a Windows Mirror's Edge 536/43 package.
+  kismet.py         Builds the in-game event graph.
+  vacancy.py        Connects the wings and binds the events.
+  generate.py       Validates the seed, writes the map and reports SHA-256.
+  guide.py          Writes the optional local floor plan.
+  Launcher.cs       Implements the Windows interface.
+  Session.cs        Stages and verifies maps, starts Steam and restores startup.
+
+The seed determines the initial map and which event can occur. Some
+floors have one changing partition. Passing it arms a trigger beyond a
+blind turn. The trigger removes both the wall and its collision for the
+rest of the run. All ordinary routes remain available in both states.
+Seed 417017 has a higher-density lighting bake and ships already built.
+Its SHA-256 is
+f1d780cc7d7f30d0a3a8717bddf71b0251678ad02a37e95090600264f1280090
+
+Version 14
+
+The first room, branch locations, opening shapes and detours come from the
+seed. In the optional guide, choose Try the 20 new starting areas for
+example seeds. Reveal rooms beyond OUT in a floor plan shows side paths
+and connections between levels. Earlier plans stay in their own folders.
+
+The concourse has a return passage and a broken gallery with a chasm. Some
+floors have a second gallery elsewhere. Falls return you to the same
+passage. Both main exits remain available without crossing either chasm.
+
+Still air appears on roughly one floor in five. Its 30 to 48 impellers
+turn at four speeds. Seed 000246 has 48 and shows
+the other two fan locations. The installed game supplies the fan blades,
+pipes, fittings, flags, aerials, fencing and rooftop equipment by name.
+
+The surface pass trims overlapping visible geometry before lighting.
+It keeps a separate copy of each affected collision surface. A light
+switch can still darken a room.
+
+See BUILD.md in the GitHub repository to compile the project. The Windows
+release includes an isolated CPython runtime. Its license and copyright
+notices are in Runtime/LICENSE.txt. The level uses the installed game to
+resolve the referenced stock props, doors, ambience and movement objects.

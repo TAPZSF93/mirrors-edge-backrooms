@@ -1,0 +1,43 @@
+# Local builds, downloads and generated content
+/dist/
+/build/
+/qa-*/
+*.zip
+*.exe
+*.dll
+*.pdb
+*.obj
+*.me1
+*.upk
+*.dat
+!/Backrooms data/Finishes.dat
+/Backrooms data/Runtime/
+/Backrooms data/Plans/
+Floor plan - *.html
+SHA256SUMS.txt
+
+# Local state and sessions
+*.log
+*.ini
+*.pending
+*.original
+*.bak
+*.tmp
+*.sav
+installed.txt
+*.env
+.env.*
+*.key
+*.pem
+ScreenShots/
+Saved/
+Config/
+__pycache__/
+*.py[cod]
+.venv/
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
